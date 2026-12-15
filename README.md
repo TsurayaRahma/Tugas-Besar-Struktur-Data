@@ -29,6 +29,27 @@ Program simulasi konsol berbasis bahasa **C++** yang mengadaptasi mekanik *Echoe
 
 ---
 
+## Gambaran Mekanisme Program
+
+Pada awal program, sistem membuat katalog Echo dan Queue, kemudian memasukkan beberapa data Echo bawaan dengan kapasitas awal Tri Rod sebesar 4 unit energi.
+
+Data awal yang digunakan:
+
+| ID | Nama Echo | Kategori | Tri Cost |
+|---|---|---|---|
+| 1 | Wooden Table | Object | 1 |
+| 2 | Old Bed | Object | 2 |
+| 3 | Keese | Monster | 1 |
+| 4 | Lizalfos | Monster | 3 |
+
+Ketika pengguna memanggil Echo, program akan mencari data Echo berdasarkan ID pada katalog. Jika Echo ditemukan dan kapasitas energi memungkinkan, Echo akan dimasukkan ke dalam Queue.
+
+Apabila total energi yang digunakan ditambah biaya Echo baru melebihi kapasitas maksimal, program akan menghapus Echo dari bagian depan Queue secara bertahap sampai kapasitas mencukupi.
+
+Dengan demikian, mekanisme pemanggilan Echo dapat berjalan dengan memanfaatkan kombinasi Multi Linked List dan Queue.
+
+---
+
 ## Struktur Berkas
 
 - `echoes.h` — Deklarasi tipe data (`InfoEcho`, `ElmEcho`, `ElmKategori`, `ListKatalog`, `QueueSummon`) dan *prototype* fungsi.
