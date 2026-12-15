@@ -35,6 +35,7 @@ void tampilkanMenu() {
 int main() {
     ListKatalog katalog;
     QueueSummon summonQueue;
+    createListKatalog(katalog);
     initSampleData(katalog, summonQueue);
 
     int pilihan;
@@ -57,8 +58,20 @@ int main() {
             cout << "Kategori (Object / Monster): ";
             getline(cin, namaKat);
 
-            insertEcho(katalog, namaKat, baru);
-            cout << "Echo '" << baru.namaEcho << "' berhasil dipelajari ke kategori " << namaKat << ".\n";
+            if (namaKat == "object" || namaKat == "Object") {
+                namaKat = "Object";
+            } else if (namaKat == "monster" || namaKat == "Monster") {
+                namaKat = "Monster";
+            }
+
+            if (namaKat != "Object" && namaKat != "Monster") {
+                cout << "Kategori harus 'Object' atau 'Monster'.\n";
+            } else if (isEchoDuplicate(katalog, baru.idEcho, baru.namaEcho)) {
+                cout << "Gagal! ID Echo atau Nama Echo sudah terdaftar di katalog.\n";
+            } else {
+                insertEcho(katalog, namaKat, baru);
+                cout << "Echo '" << baru.namaEcho << "' berhasil dipelajari ke kategori " << namaKat << ".\n";
+            }
         } else if (pilihan == 2) {
             showAllKatalog(katalog);
         } else if (pilihan == 3) {
