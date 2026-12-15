@@ -64,5 +64,6 @@ void showActiveSummons(QueueSummon Q);
 void summonEchoMechanic(ListKatalog L, QueueSummon &Q, int idEcho);
 int hitungSisaEnergiTri(QueueSummon Q);
 void upgradeTriRod(QueueSummon &Q, int tambahanSlot);
+bool isEchoDuplicate(ListKatalog L, int idEcho, string namaEcho);
 
 #endif // ECHOES_H_INCLUDED
